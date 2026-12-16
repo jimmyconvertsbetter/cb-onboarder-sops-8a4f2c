@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Converts Better — On-boarder Step-by-Step Tick-Box SOPs</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --card-done: #0d1526;
+      --panel: #0f172a;
+      --border: #26334d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 52px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .hero {
+      background: linear-gradient(135deg, #131c31 0%, #162447 100%);
+      border: 1px solid rgba(59, 130, 246, 0.52);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-brand {
+      background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .hero-sub { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .nav-pill {
+      background: var(--panel); border: 1px solid var(--border); color: #60a5fa;
+      text-decoration: none; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--blue); background: var(--blue-bg); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .client-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    select, .search-input {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    }
+    .search-input { width: 100%; font-weight: 400; font-size: 13.5px; padding: 9px 13px; border-radius: 10px; }
+    .search-input:focus, select:focus { outline: none; border-color: var(--blue); }
+
+    .btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-reset { border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; background: var(--amber-bg); }
+
+    .copy-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .copy-chip {
+      background: var(--panel); border: 1px solid var(--border); color: #4ade80;
+      border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .copy-chip:hover { border-color: var(--green); background: var(--green-bg); }
+
+    /* 4 SOP Selector Cards */
+    .sop-tabs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 920px) { .sop-tabs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .sop-tabs-grid { grid-template-columns: 1fr; } }
+
+    .sop-tab-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 14px; cursor: pointer; text-align: left; color: var(--text);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .sop-tab-card:hover { background: var(--card-hover); border-color: var(--blue); }
+    .sop-tab-card.active {
+      background: #172544; border: 2px solid var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+    .sop-tab-card.done-all { border-color: rgba(34, 197, 94, 0.6); }
+    .stc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stc-num {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 2px 8px;
+      border-radius: 5px; background: var(--blue-bg); color: #93c5fd;
+    }
+    .stc-when { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stc-title { font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .stc-prog-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .stc-prog-bar { height: 5px; background: var(--panel); border-radius: 99px; overflow: hidden; }
+    .stc-prog-fill { height: 100%; background: var(--green); transition: width 0.2s ease; }
+    .stc-prog-txt { font-size: 11.5px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+
+    /* Main SOP Content */
+    .sop-container {
+      background: var(--card); border: 1px solid rgba(59, 130, 246, 0.5);
+      border-radius: 15px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .sop-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .sop-h2 { margin: 4px 0; font-size: 19px; font-weight: 800; }
+    .sop-goal {
+      background: var(--blue-bg); border-left: 4px solid var(--blue);
+      border-radius: 9px; padding: 11px 14px; font-size: 13.5px; color: #e2e8f0;
+    }
+
+    .phase-block {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .phase-block.gate { border-left: 4px solid var(--amber); }
+    .phase-block.exec { border-left: 4px solid var(--blue); }
+    .phase-block.signoff { border-left: 4px solid var(--green); }
+    .phase-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .phase-title { font-size: 14.5px; font-weight: 800; color: #f8fafc; margin: 0; }
+    .phase-tag { font-size: 11px; font-weight: 800; color: #93c5fd; text-transform: uppercase; }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+      border-radius: 9px; cursor: pointer; transition: background 0.12s;
+      border: 1px solid transparent;
+    }
+    .check-item:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green);
+      flex-shrink: 0; cursor: pointer;
+    }
+    .check-item.done .ci-content { opacity: 0.52; }
+    .check-item.done .ci-head { text-decoration: line-through; }
+    .ci-content { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+    .ci-head { font-weight: 700; color: #f8fafc; }
+    .ci-body { color: #cbd5e1; font-size: 13px; line-height: 1.52; }
+    .ci-script {
+      margin-top: 4px; background: var(--green-bg); border-left: 3px solid var(--green);
+      border-radius: 7px; padding: 8px 11px; font-size: 12.5px; color: #f1f5f9;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .ci-script-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ci-script-lbl { font-size: 10.5px; font-weight: 800; color: #4ade80; text-transform: uppercase; }
+    .ci-warn {
+      margin-top: 3px; background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.38);
+      border-radius: 7px; padding: 6px 10px; font-size: 12px; color: #fca5a5;
+    }
+
+    .esc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 780px) { .esc-grid { grid-template-columns: 1fr; } }
+    .esc-card {
+      background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 10px; padding: 11px 13px; font-size: 12.5px; color: #f8fafc;
+    }
+    .esc-if { font-weight: 800; color: #fca5a5; margin-bottom: 3px; }
+    code {
+      background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px;
+      font-size: 12.5px; color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero & Navigation -->
+    <div class="hero">
+      <div class="head-row">
+        <div>
+          <div class="brand">
+            <span class="pill-brand">SOPs · Daily Checklists</span>
+            <h1>On-boarder Step-by-Step Tick-Box SOPs (SOP 1 – SOP 4)</h1>
+          </div>
+          <p class="hero-sub" style="margin-top:4px;">Tick every box live in order for each client from Pre-Call #1 through Day-30 Support Handoff. Never skip a gate or hang up with an unticked mandatory box.</p>
+        </div>
+        <div class="nav-pills">
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=13" target="_blank">↗ Knowledge Base</a>
+          <a class="nav-pill" href="https://onboarding.179.197.93.17.sslip.io/" target="_blank">↗ Cockpit</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=20" target="_blank">↗ Academy</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=9" target="_blank">↗ Scripts (30)</a>
+          <a class="nav-pill" href="https://onboarding.convertsbetterhq.com/tracker" target="_blank">↗ Pipeline</a>
+          <a class="nav-pill" href="https://showcase.convertsbetterhq.com/" target="_blank">↗ Showcase</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="client-bar">
+          <span style="color:var(--muted);font-weight:700;">Active Client Checklist:</span>
+          <select id="client-select" onchange="switchClient(this.value)"></select>
+          <button class="btn btn-primary" onclick="addClient()">+ Add Client</button>
+          <button class="btn btn-reset" onclick="resetCurrentSop()">↺ Reset Current SOP Ticks</button>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;">
+          <button id="view-all-btn" class="btn" onclick="toggleViewAll()">View All 4 SOPs Together</button>
+        </div>
+      </div>
+
+      <input id="sop-search" class="search-input" type="text" placeholder="Search any step, intake question (Q1–Q15), rescue trick, or rule across all 4 SOPs (e.g. 800, HostGator, Mindbody, Mac, firewall, edit review, HIPAA, Day 30)..." oninput="render()" />
+    </div>
+
+    <!-- 1-Click Live Call Copy Bar -->
+    <div class="copy-bar">
+      <strong style="color:var(--muted);">Quick Copy for Live Calls:</strong>
+      <button class="copy-chip" onclick="copyRaw('welcome@convertsbetter.com', this)">Copy welcome@convertsbetter.com</button>
+      <button class="copy-chip" onclick="copyRaw('https://clients.convertsbetter.com', this)">Copy Client Portal (https://clients.convertsbetter.com)</button>
+      <button class="copy-chip" onclick="copyRaw('https://convertsbettermeet.com/2', this)">Copy Call #2 Booking (convertsbettermeet.com/2)</button>
+      <button class="copy-chip" onclick="copyRaw('https://convertsbettermeet.com/onboarding', this)">Copy Call #1 Booking (/onboarding)</button>
+    </div>
+
+    <!-- 4 SOP Selector Cards -->
+    <div id="sop-tabs" class="sop-tabs-grid"></div>
+
+    <!-- Active SOP Detail Container -->
+    <div id="sop-body" style="display:flex;flex-direction:column;gap:16px;"></div>
+  </div>
+
+  <script>
+    const SOPS = [
+      {
+        id: "sop1",
+        num: "SOP 1",
+        when: "Before & During Call #1",
+        title: "Pre-Call Check & Running Call #1",
+        docUrl: "https://docs.google.com/document/d/1jsLS2dOj_dnvt3PGkLFB5tmscq91AuHnaQ4tLjolYQ4/edit",
+        goal: "Give the new client a calm, confident kickoff while locking down accurate Q1–Q15 business facts in Cockpit, a photo/PDF of their official IRS EIN Tax Letter, welcome@convertsbetter.com access on EVERY Google Business location (with old agencies removed), who holds their domain login, and Call #2 booked before hanging up.",
+        phases: [
+          {
+            kind: "gate",
+            tag: "10 Mins Before Call · Screen Share OFF",
+            title: "1. Pre-Flight Gate (Tick Before Joining or Sharing Screen)",
+            items: [
+              {
+                id: "s1-g1",
+                head: "Hands-Off Day-Before Rule & Diamond Reminder Check",
+                body: "Never message a client the day before their booked Call #1. Check <code>diamond.convertsbetterhq.com</code> to confirm their automated call reminder sent cleanly."
+              },
+              {
+                id: "s1-g2",
+                head: "Read All 4 Pre-Call Status Tiles in Cockpit (Manager View First)",
+                body: "Open Onboarding Cockpit in <strong>Manager View</strong> first and read all 4 top tiles: <strong>Agreement</strong>, <strong>Payment</strong>, <strong>A2P</strong> <em>(locked before Call #1 on purpose so clients cannot trigger surprise early auto-charges)</em>, and <strong>Questionnaire</strong>."
+              },
+              {
+                id: "s1-g3",
+                head: "Hard Contract & Saved Card Gate (Check Engine)",
+                body: "Never run Call #1 without a signed agreement + card on file. If unsigned contract numbers don't match what Sales promised on the call recording, tell the client <strong>NOT to sign</strong> the wrong contract and flag Jimmy right after the call. If a card charge stalled because their card uses a <strong>home billing address vs. shop street address</strong>, pass the billing address note to our <strong>Billing Team</strong> to run from our end (never take full card numbers in chat!)."
+              },
+              {
+                id: "s1-g4",
+                head: "Sanity-Check 9-Zone Growth Plan City & Count All Locations",
+                body: "Confirm the Growth Plan scanned the <strong>exact right city &amp; state</strong> (watch out for copycat business names in another state!), and count every physical office + any separate Doctor/Practitioner Google Business Profiles (<code>Count Locations = Count GBP Invites</code>)."
+              },
+              {
+                id: "s1-g5",
+                head: "Switch to Screen-Share View & Single-Tab Privacy Red-Line",
+                body: "Toggle Cockpit to <strong>Screen-Share View</strong>. Share <strong>ONLY this single Cockpit browser tab</strong> on Google Meet—NEVER share your full desktop, NEVER open another client's live GBP/account on screen, and keep all call small talk 100% business-professional (zero profanity; zero racial, nationality, or political remarks)."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "First 5–10 Mins",
+            title: "2. Phase A — Warm Intro, 20-Minute Q&A Clock & Growth Plan",
+            items: [
+              {
+                id: "s1-a1",
+                head: "Start Your 20-Minute Upfront Q&A Clock",
+                body: "Welcome the client warmly. If upfront strategy Q&amp;A hits <strong>20 minutes</strong>, politely pivot so you never run out of time before locking down GBP access + their IRS tax letter.",
+                script: "Let's lock down your Google Business access and IRS tax letter first so we don't run short on time, and then I'll stay on to answer every extra question!"
+              },
+              {
+                id: "s1-a2",
+                head: "Click 'Present Full-Screen Growth Plan'",
+                body: "Walk briefly through their 9-pin local Google Maps snapshot, monthly buyer searches on Google &amp; ChatGPT, and competitor blind spots."
+              },
+              {
+                id: "s1-a3",
+                head: "Proactive Temporary Draft Page Warning & Two-Clock Briefing",
+                body: "Warn them <strong>before they stumble onto it</strong> to ignore the plain temporary carrier-compliance page put up strictly for US phone networks to inspect. Quote <strong>5–14 days</strong> for carrier texting approval (averages 2–3 days internally) and reassure them <strong>monthly billing stays at $0/mo until Go-Live</strong>."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Intake Section 1 · Q1–Q7",
+            title: "3. Phase B — Business, Address, Domains, Phones, Hours & Cities",
+            items: [
+              {
+                id: "s1-b1",
+                head: "Q1: Public Business Name",
+                body: "Confirm exact public name shown on Google Maps &amp; their website (does not need to match their IRS legal LLC/Inc. entity name)."
+              },
+              {
+                id: "s1-b2",
+                head: "Q2: Show vs. Hide Street Address (NEVER Hide a Staffed Shop/Clinic!)",
+                body: "Only true home-based/mobile businesses hide street addresses. <strong>NEVER select 'No - hide our street address' on a real staffed shop, clinic, or office</strong> (crashes Maps rankings overnight!), and never mix a home card-billing address into their public shop address.",
+                warn: "Critical Trap: Hiding the address of a real staffed clinic or shop drops Google Maps rankings from Top 3 to #20+ overnight."
+              },
+              {
+                id: "s1-b3",
+                head: "Q3: Current Website, Old Indexed Domains & Shopify Boundary",
+                body: "Capture current website + <strong>every old .com domain</strong> still showing on Google (for <code>301</code> forwarding), check GBP doesn't use an <code>http://</code> or redirecting URL, and note any online product store to keep separate. Make clear <strong>we do NOT set up or manage Shopify or external online stores</strong> (we simply link out)."
+              },
+              {
+                id: "s1-b4",
+                head: "Q4: Call & SMS Forwarding Numbers (800 Lines & Third-Party AI Bots)",
+                body: "Enter exact numbers for <strong>Forward Incoming Calls To</strong> and <strong>Forward Incoming SMS To</strong>. If they have an <strong>800 / toll-free number</strong>, explain the website displays our carrier-approved local automation number (required for missed-call text-backs &amp; 45s texts) and <strong>forwards every call straight to their 800 number</strong>! Check if they run a GoHighLevel ads bot (give third-party AI conversion disclaimer if trial-forwarding) or separate cheap AI phone lines."
+              },
+              {
+                id: "s1-b5",
+                head: "Q5: Personal Cell Phone & Check GBP Photos First",
+                body: "Confirm owner's cell for backup contact + monthly SMS prompt for 3 real shop photos (real photos build buyer trust—zero phone GPS settings fuss needed). <strong>Check their Google Business Profile photos first:</strong> our system auto-pulls existing real GBP photos, so ONLY ask for upfront Drive/Portal build photos if BOTH their old site used stock/blank images AND their GBP lacks real photos."
+              },
+              {
+                id: "s1-b6",
+                head: "Q6 & Q7: Weekly Hours (ALL Locations!) + Main City & Target Suburbs",
+                body: "Confirm exact + seasonal hours for <strong>every</strong> office (never leave a 2nd office with blank hours—hurts Google's Openness score!). Lock #1 main city + up to 8 target suburbs across their 50-mile radius (prune unwanted neighborhoods), then click <strong>Confirm Section</strong>."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Intake Section 2 · Q8–Q11",
+            title: "4. Phase C — Services, Safe Public Prices, Guarantees & Clean Booking Links",
+            items: [
+              {
+                id: "s1-c1",
+                head: "Q8: Ranked Services, 'Existing Clients Only' Toggles & Public Prices",
+                body: "Order services #1 most important down, toggle <strong>Existing Clients Only</strong> on services not marketed to new leads, and enter prices / ranges / minimum job fees (placed for <strong>Google &amp; ChatGPT's trust eyes</strong>). Keep big private <code>20% off</code> ad coupons and phone-close discounts OFF the public site."
+              },
+              {
+                id: "s1-c2",
+                head: "Q9 & Q10: Evergreen First-Time Offer, 60-Min Consult Upgrade, Bold Guarantees & Exclusions",
+                body: "Log any small permanent first-time offer ($20 off) and strict <code>Q10</code> no-go services. For high-ticket clinics/CPAs/law firms, coach weak 'Free 15-min consults' up to <strong>'Free 60-minute initial consultation ($X value)'</strong>. Ask for <strong>bold outcome guarantees, warranties &amp; upcoming peak-season angles</strong> (e.g. January tax season or 3-year warranty) to feature <strong>front and center</strong>!"
+              },
+              {
+                id: "s1-c3",
+                head: "Q11: Online Booking, VIP Memberships & Calculator/Widget Rule (Clean Links Out!)",
+                body: "Paste public booking/membership URLs + software name (<code>Acuity</code>, <code>Mindbody</code>, <code>JaneApp</code>, <code>Vagaro</code>, <code>ServiceTitan</code> — zero passwords!). Set exact expectation: <strong>our buttons link out cleanly to their booking &amp; checkout flows</strong> (and we use clean text links out for any external calculators/widgets) rather than putting heavy third-party scripts on pages so the site stays ultra-fast for Google. Click <strong>Confirm Section</strong>."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Intake Section 3 · Q12–Q15",
+            title: "5. Phase D — Year Opened, Credentials, Socials, Voice Brain Dump & IRS Letter",
+            items: [
+              {
+                id: "s1-d1",
+                head: "Q12: Exact 4-Digit Year Business/LLC Opened (Separate From Experience!)",
+                body: "Enter exact 4-digit year this business/LLC opened—always separate from owner's career experience (e.g. <em>'Founded in 2023 · Owners bring 15+ years of experience'</em>, never <em>'15+ years in business'</em> if state records say 2023)."
+              },
+              {
+                id: "s1-d2",
+                head: "Q13: Licenses, Staff Legal Names, Social/LinkedIn URLs, Badges & Partner Links",
+                body: "For medical, dental, chiro, med spa, legal &amp; tax/CPA clients, explain Google's stricter <strong>'Your Money or Your Life'</strong> trust bar (and check for duplicate suite GBPs or federal <code>NPI</code> typos). Collect: (1) 1-link-deep company IDs (state license, NPI/Bar/CPA #, BBB, Chamber, awards, course certs—remove volatile headcounts like '4 Master Techs'); (2) Active staff <strong>legal first names</strong> + roles + hire dates/certs + <strong>staff LinkedIn/directory verification links</strong>; (3) Existing company social URLs (<code>Facebook</code>, <code>LinkedIn</code>, <code>Instagram</code>, <code>YouTube</code> — public links only, powering <strong>30–50 consistent AI profile stacks</strong>); (4) Languages spoken &amp; owner badges (<code>Spanish-speaking</code>, <code>Veteran/Women/Latino-owned</code> for ChatGPT memory); (5) Local link wins (youth sponsorships, brand/supplier dealer pages, press &amp; <strong>friendly cross-trade referral partners</strong> like personal injury lawyer -> chiropractor)."
+              },
+              {
+                id: "s1-d3",
+                head: "Q14: Owner Brain Dump (🎙 Voice Mic) & Past Customer CSV Ask",
+                body: "Use the live voice mic or notes for 2–3 customer wins, equipment/methods, local quirks &amp; <strong>80% Capacity Maintenance Mode</strong> threshold. Ask if they have a <strong>Past Customer CSV (Name, Phone, Email)</strong> to upload in Client Portal for the safe <code>&lt;2.5x</code> review drip."
+              },
+              {
+                id: "s1-d4",
+                head: "Q15: Upload Official IRS EIN Tax Letter Photo or PDF (CP 575 / 147C)",
+                body: "Upload photo/screenshot/PDF right now—<strong>never accept verbal or typed 9 digits alone!</strong> <em>Office Spam-Firewall Fallback:</em> If a CPA/medical firewall blocks <code>clients.convertsbetter.com</code> emails, have them email/text the IRS photo/PDF straight to <code>welcome@convertsbetter.com</code> on the call AND grab a backup <code>@gmail.com</code> for <strong>Fatih</strong> to swap their Engine login. Click <strong>Confirm Section</strong>."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Access & Wrap-Up",
+            title: "6. Phase E — Google Business Access, Domain/Email Check & Call #2 Booking",
+            items: [
+              {
+                id: "s1-e1",
+                head: "Invite welcome@convertsbetter.com as Owner First on ALL GBPs & Kick Old Agencies",
+                body: "Ask for <strong>Owner</strong> first on every location (accept <strong>Manager</strong> fallback ONLY if they strongly push back on security so the call never stalls), remove old SEO agencies, and click <strong>Auto-Accept</strong> in Cockpit.<br/>• <strong>Mac Single-Tab Rescue:</strong> Have Mac single-tab users type <code>google.com</code> directly in that <em>same shared tab's address bar</em> (not 9-dots or Meet tab!).<br/>• <strong>4-Min Voice-Only Rescue:</strong> <em>New tab -> google.com -> search business name -> 3 dots -> Business Profile settings -> People and access -> remove old agency -> Add -> welcome@convertsbetter.com -> Invite</em>."
+              },
+              {
+                id: "s1-e2",
+                head: "Google Search Console (Existing Only — Skip Creating New on Call #1)",
+                body: "If they already have GSC, share with <code>welcome@convertsbetter.com</code>. If they don't have GSC set up yet, skip it—our tech team sets it up automatically at launch."
+              },
+              {
+                id: "s1-e3",
+                head: "Who Holds GoDaddy/Domain Login + HostGator cPanel Email Check",
+                body: "Ask who holds their domain registrar login so they grab it this week before Call #2. Check Cockpit's DNS/Email banner: Google Workspace &amp; Microsoft 365 stay untouched, <strong>but if custom third-party hosting email (like HostGator cPanel) is flagged, tell them NOT to cancel old hosting yet and escalate to Fatih before Go-Live!</strong>"
+              },
+              {
+                id: "s1-e4",
+                head: "Scripts-First Video Rule, Portal Chat Priority & Book Call #2 (~7 Days Out)",
+                body: "Tell them NOT to film unscripted videos (we send two word-for-word 60s teleprompter scripts during build). Paste full clickable <code>https://clients.convertsbetter.com</code> &amp; <code>welcome@convertsbetter.com</code> in Meet chat (Portal Chat gets #1 team priority!). Book Call #2 via Cockpit <strong>Schedule Next Call (Same Google Meet Room)</strong> or Diamond <em>(fallback: Google Calendar or <code>https://convertsbettermeet.com/2</code>)</em>."
+              }
+            ]
+          },
+          {
+            kind: "signoff",
+            tag: "Mandatory Before Hangup",
+            title: "7. Mandatory Sign-Off & Clean Call Exit",
+            items: [
+              {
+                id: "s1-s1",
+                head: "60-Second Read-Back Completed",
+                body: "Read back exact public business name, street address(es) &amp; ZIPs, 800/office call-forwarding number, 4-digit Year Opened, safe public prices, and target city spellings."
+              },
+              {
+                id: "s1-s2",
+                head: "Save Form, Send Any Unfinished Homework & Click 'End Meeting for All'",
+                body: "Click <strong>✓ Confirm &amp; Save</strong> (and <strong>Send Unfinished Form to Client</strong> if homework remains), click <strong>'End meeting for all'</strong> on Google Meet, upload Call #1 recording/Fathom link in Cockpit, save <code>[CB-SYNC]</code> notes, and notify manager for <strong>✓ Confirm &amp; Submit to CTO Inbox + R&amp;D Onyx</strong>."
+              }
+            ]
+          }
+        ],
+        escalations: [
+          { cond: "Contract numbers mismatch Sales recording", act: "Tell client NOT to sign -> flag Jimmy immediately post-call for a corrected agreement." },
+          { cond: "Card stalls on home billing vs. shop address", act: "Pass billing address note to Billing Team to run from our end (never take full card numbers in chat)." },
+          { cond: "Spam firewall blocks Portal login email", act: "Have client email IRS letter to welcome@convertsbetter.com + send backup @gmail.com to Fatih." },
+          { cond: "HostGator cPanel / third-party email flagged", act: "Tell client NOT to cancel old hosting -> escalate to Fatih before Go-Live." }
+        ]
+      },
+      {
+        id: "sop2",
+        num: "SOP 2",
+        when: "Days 1–5 · Build Window",
+        title: "Chasing IRS Letters, 60s Videos & Call #2 Prep",
+        docUrl: "https://docs.google.com/document/d/1cEplM2a5F73fc0Zl-t2sbCtUBbR4Eqev8Avg5l_ucFY/edit",
+        goal: "Keep momentum moving during Days 1–5 while tech builds the site and phone networks approve texting: clear any missing IRS EIN Tax Letter within 24–72h, send and actively chase the two 60s video scripts, confirm GoDaddy login readiness, and verify Rod's QC approval + A2P status before Call #2.",
+        phases: [
+          {
+            kind: "gate",
+            tag: "Same Day After Call #1",
+            title: "1. Post-Call Hygiene, ONYX Trigger & Same-Day Escalations",
+            items: [
+              {
+                id: "s2-g1",
+                head: "Call #1 Recording Uploaded & [CB-SYNC] Notes Saved",
+                body: "Confirm Call #1 recording or Fathom link is uploaded in Cockpit (<code>2. Call Recording / Transcript Uploaded</code>) and structured <code>[CB-SYNC]</code> notes are saved in Engine."
+              },
+              {
+                id: "s2-g2",
+                head: "Confirm Manager Clicked 'Submit to CTO Inbox + R&D Onyx'",
+                body: "Verify an authorized Onboarding manager/leader triggered the ONYX build submission so website generation and Rod's GBP audit start Day 1."
+              },
+              {
+                id: "s2-g3",
+                head: "Verify Any Call #1 Escalations Were Handed Off",
+                body: "Double-check any contract mismatch (Jimmy), home card-billing address run (Billing Team), backup <code>@gmail.com</code> swap (Fatih), or HostGator cPanel email flag (Fatih) was sent."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Blocker #1 · Urgent",
+            title: "2. Chase Missing IRS EIN Tax Letter Photo/PDF (24h / 48h / 72h)",
+            items: [
+              {
+                id: "s2-a1",
+                head: "24-Hour Friendly IRS Tax Letter Nudge (Portal + Week-1 SMS/Email)",
+                body: "Without an official IRS <code>CP 575</code> or <code>147C</code> photo/PDF, mobile carriers cannot approve texting, the site CANNOT launch, and the setup balance cannot bill—while Clock 1 (30-Day Refund Window) keeps ticking!",
+                script: "Hi [Name]! Quick reminder—as soon as you snap a clear phone photo or PDF of your IRS EIN confirmation letter (CP 575 or 147C), drop it in https://clients.convertsbetter.com or text/email it straight to welcome@convertsbetter.com so we get your business texting number approved right away!"
+              },
+              {
+                id: "s2-a2",
+                head: "48–72 Hour Follow-Up & CPA/Bookkeeper Shortcut",
+                body: "If still missing at 48–72 hours, call/text warmly suggesting they text their CPA/bookkeeper for a quick PDF or phone photo (and remind them emailing <code>welcome@convertsbetter.com</code> bypasses any office portal firewall)."
+              },
+              {
+                id: "s2-a3",
+                head: "Confirm Official Photo/PDF Received & A2P Carrier Check Underway",
+                body: "Verify the uploaded file is an official IRS document (never typed digits alone) and confirm A2P carrier registration is submitted in Engine."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Days 2–5 · Assets & Videos",
+            title: "3. Check GBP Photos First, Clear Homework & Chase 2× 60s Video Scripts",
+            items: [
+              {
+                id: "s2-b1",
+                head: "Check Google Business Profile Photos BEFORE Chasing Build Photos",
+                body: "Look at the client's GBP first: if real shop/team photos are already on GBP, do NOT pester them for build photos (our system pulls GBP photos automatically!). ONLY chase upfront photos (Portal or Drive/Dropbox link) if BOTH their old site used stock/blank images AND their GBP lacks real photos."
+              },
+              {
+                id: "s2-b2",
+                head: "Follow Up on Any Unfinished Intake Form Homework",
+                body: "If <strong>Send Unfinished Form to Client</strong> was sent for pending price ranges, state license #s, or staff LinkedIn links, send one polite check-in so every trust signal makes the Week-1 build."
+              },
+              {
+                id: "s2-b3",
+                head: "Send & Actively Chase the 2× 60-Second Word-for-Word Video Scripts",
+                body: "Post both custom 60s scripts in <strong>Client Portal Chat</strong> (+ Week-1 SMS heads-up) and chase gently during Days 3–5.",
+                script: "Here are your two 60-second word-for-word video scripts! Google's AI answer pulls ~40% of its weight from YouTube, and bots only read the exact spoken words—zero charisma or lighting needed. Just hold your phone sideways, read them off a free scrolling teleprompter app in 2 minutes, and drop the clips here in Portal Chat!"
+              }
+            ]
+          },
+          {
+            kind: "signoff",
+            tag: "24–48h Before Call #2",
+            title: "4. Pre-Call #2 QC Gate & GoDaddy Login Reminder",
+            items: [
+              {
+                id: "s2-s1",
+                head: "Verify Rod's Final SEO Quality Approval + Check A2P Texting Status",
+                body: "Confirm <strong>Rod (Head of SEO)</strong> signed off on the staged website build and check whether A2P carrier texting is already green (so you know if Call #2 can launch live immediately!)."
+              },
+              {
+                id: "s2-s2",
+                head: "Send Pre-Call #2 Confirmation + GoDaddy/Registrar Login Reminder",
+                body: "Remind the client 24–48h ahead of Call #2 to have their <strong>GoDaddy / domain registrar login</strong> handy so launch takes 2 minutes. If they ask to move Call #2, send <code>https://convertsbettermeet.com/2</code>."
+              }
+            ]
+          }
+        ],
+        escalations: [
+          { cond: "IRS EIN Tax Letter still missing after 72 hours (3 touches)", act: "Flag Jimmy so Clock 1 doesn't lose a full week waiting silently." },
+          { cond: "Client sounds anxious about wait time or mentions 'refund'", act: "Reassure monthly billing is $0/mo until Go-Live, offer a 10-min preview, and escalate to Jimmy the exact same day." },
+          { cond: "Staged build not yet QC-approved 24h before Call #2", act: "Alert Rod & Jimmy internally before moving the client's booked call." }
+        ]
+      },
+      {
+        id: "sop3",
+        num: "SOP 3",
+        when: "End of Week 1 · Call #2 / #3",
+        title: "Running Call #2 (Show Site) & Go-Live Switch",
+        docUrl: "https://docs.google.com/document/d/1ejKXRK4nRksQO51oCJz3NFZkI623G0KTckzuo7mLP5U/edit",
+        goal: "Walk the client proudly through their finished 20–40+ page website and 1-click Review button, hold edits firmly to at most 1 small tweak round (colors/facts—no redesigns or third-party widget scripts), safely connect their domain once texting is green without touching office email, and transition them to 100% Client Portal Chat.",
+        phases: [
+          {
+            kind: "gate",
+            tag: "10 Mins Before Call #2",
+            title: "1. Pre-Flight Gate (QC, Hard A2P Texting Gate & Email Hosting Check)",
+            items: [
+              {
+                id: "s3-g1",
+                head: "Confirm Rod's Final QC Sign-Off & Check A2P Texting Status",
+                body: "Verify Rod approved the staged site and check A2P carrier texting status in Engine. <strong>HARD LAUNCH LAW: NEVER take a client website live until A2P carrier texting is approved!</strong>",
+                warn: "Never launch half-baked without instant 45s lead texts and missed-call text-backs active."
+              },
+              {
+                id: "s3-g2",
+                head: "Re-Verify Email Hosting Safety (Google/M365 vs. HostGator cPanel)",
+                body: "Google Workspace &amp; Microsoft 365 are 100% safe for 1-Button Domain Connect. If custom third-party hosting email (like <strong>HostGator cPanel</strong>) was flagged, confirm <strong>Fatih</strong> cleared email routing BEFORE switching DNS and remind client NOT to cancel old hosting yet."
+              },
+              {
+                id: "s3-g3",
+                head: "Single-Tab Screen Share & Never Use 40-Min Free Zoom",
+                body: "Share ONLY the single browser tab showing their staged site / Client Portal. Keep language 100% business-professional, and never move low-tech clients onto 40-minute free Zoom."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "10–15 Min Walkthrough",
+            title: "2. Phase A — Present the Finished Build With Calm Authority",
+            items: [
+              {
+                id: "s3-a1",
+                head: "Walk Through Homepage Above the Fold (800 Forwarding & Bold Guarantees)",
+                body: "Show their #1 local keyword, 1-to-1 Google Maps NAP/hours, clickable Google reviews, fast lead form, carrier-approved automation number (forwarding every call straight to their <strong>800 or main office line</strong>), and any <strong>bold outcome guarantees / peak-season offers</strong> front-and-center."
+              },
+              {
+                id: "s3-a2",
+                head: "Show Service Pages, Suburb Pages, Buyer Blogs & Clean Booking Button Links",
+                body: "Click through Service pages (structured pricing tables for Google/ChatGPT eyes, zero essay fluff), Suburb pages, Local Guides, and the <strong>clean button links out</strong> to their existing <code>Acuity</code> / <code>Mindbody</code> booking, VIP membership &amp; checkout flows."
+              },
+              {
+                id: "s3-a3",
+                head: "Demo Client Portal & 1-Click 'Request Review' Button",
+                body: "Show <code>https://clients.convertsbetter.com</code> where they tap <strong>Request Review</strong> on happy customers (zero risky 1–3 star review-gating) and message our team in Portal Chat."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Scope Control",
+            title: "3. Phase B — Hold the 1-Round Edit Cap & No-Script/Shopify Boundaries",
+            items: [
+              {
+                id: "s3-b1",
+                head: "Cap Tweaks at 1 Small Pass Max (Brand Colors or Factual Fixes Only)",
+                body: "Never allow custom brochure redesigns, sliders, or rewriting above-the-fold conversion headlines.",
+                script: "Happy to adjust your brand colors or fix any factual detail! On the layout and headlines above the fold, I have to protect your results—every section is engineered to double leads and rank on Google Maps and ChatGPT. Let's adjust that color in one quick pass and get your leads flowing!"
+              },
+              {
+                id: "s3-b2",
+                head: "No Calculator/Widget Script Embeds & No Shopify Store Setup/Management",
+                body: "If asked to paste a third-party calculator or widget script, explain outside scripts slow load speed &amp; break mobile layouts—offer a <strong>clean text link out</strong> on that service page instead. Remind e-commerce clients we don't set up or manage Shopify stores (we keep online shops separate and link out)."
+              },
+              {
+                id: "s3-b3",
+                head: "Branch Decision: Launch Live Now vs. Book Mandatory Go-Live Call #3",
+                body: "• <strong>Zero Edits + A2P Texting Green:</strong> Proceed straight to Go-Live (Section 4 below) right now!<br/>• <strong>1 Small Tweak Round OR Waiting Final Day on A2P:</strong> Log exact single-pass tweaks in <code>[CB-SYNC]</code> and book <strong>Call #3 (Mandatory Go-Live)</strong> 48–72h out (or send <code>https://convertsbettermeet.com/2</code>)."
+              }
+            ]
+          },
+          {
+            kind: "signoff",
+            tag: "Step 5 · Go-Live Cutover",
+            title: "4. Phase C — Safe Domain Connect, Live Verification & Clean Exit",
+            items: [
+              {
+                id: "s3-s1",
+                head: "Reassure Office Email Safety Before Clicking Domain Connect",
+                body: "Reassure them our system pre-locks all <code>MX</code>/<code>SPF</code> email routing settings so <code>@company.com</code> email won't skip a beat (and keep old HostGator/cPanel hosting active until Fatih confirms).",
+                script: "Your company email will NOT skip a beat—before we flip the switch, our system pre-locks all your email routing settings so only your website pages point to the new fast server while your email stays 100% untouched."
+              },
+              {
+                id: "s3-s2",
+                head: "Click 1-Button Domain Connect (or Calm Screen-Share Registrar Guide)",
+                body: "Guide client inside <code>https://clients.convertsbetter.com</code> (Screen 2 — 1-Button Domain Connect) or walk calmly one click at a time through GoDaddy/registrar DNS."
+              },
+              {
+                id: "s3-s3",
+                head: "Verify Live HTTPS Site, Shift to 100% Portal Chat & 'End Meeting for All'",
+                body: "Confirm live domain loads fast over HTTPS with phone/form active (<strong>Clock 2 Monthly Billing</strong> starts automatically at Go-Live!). Post Milestone 3, transition client to <strong>Week 2+ 100% Client Portal Chat</strong>, upload call recording in Cockpit, save <code>[CB-SYNC]</code> notes, and ALWAYS click <strong>'End meeting for all'</strong>."
+              }
+            ]
+          }
+        ],
+        escalations: [
+          { cond: "HostGator cPanel / third-party email without Fatih sign-off", act: "Pause DNS switch -> message Fatih immediately so client email stays 100% safe." },
+          { cond: "Client missing GoDaddy login / 2FA goes to nephew or old agency", act: "Have them text the login holder on the call and book a 10-min Call #3 slot within 48h at convertsbettermeet.com/2." },
+          { cond: "Client demands a 2nd custom redesign round or mentions refund", act: "Stay warm and calm, never argue, and escalate to Jimmy the exact same day." }
+        ]
+      },
+      {
+        id: "sop4",
+        num: "SOP 4",
+        when: "Days 10–30 · Post-Launch",
+        title: "Days 10–30 Active Care & Day-30 Support Handoff",
+        docUrl: "https://docs.google.com/document/d/1sGbjNA-4PAvuPmoIMm6z1hQAgKLyYwBuVDd64JQj-EY/edit",
+        goal: "Keep every launched client actively looked after in Client Portal Chat across Weeks 2–4: spotlight visible SEO/Maps/directory wins, drive safe 90-day Google review momentum, lock in explicit client acknowledgement of incoming leads, chase their 2× 60s videos, and hand off warmly to Hailie's Support team on Day 30.",
+        phases: [
+          {
+            kind: "gate",
+            tag: "Obey Every Single Day",
+            title: "1. Days 10–30 Golden Guardrails (Comms, Human Copy & GBP/HIPAA Safety)",
+            items: [
+              {
+                id: "s4-g1",
+                head: "100% Client Portal Chat Rule + Warm Human Writing (Zero '—' Em-Dashes)",
+                body: "Keep all Week 2+ check-ins, wins, and file drops inside <strong>Client Portal Chat</strong> (<code>https://clients.convertsbetter.com</code>). Write every message, post, and update in warm, natural human English—avoid robotic AI copy and long <code>—</code> em-dashes."
+              },
+              {
+                id: "s4-g2",
+                head: "GBP Post & Owner Review-Reply Shadowban / Medical HIPAA Rules",
+                body: "<strong>NEVER</strong> put phone numbers or website links inside Google Business Posts (auto-rejected) or Owner Review Replies (triggers silent Google shadowban!). On medical, dental, chiro, med spa, or therapy clients, <strong>NEVER confirm in a public review reply that the reviewer was a patient or mention their treatment (HIPAA law)</strong>.",
+                warn: "Hard Safety Rule: Zero URLs/phone numbers in GBP posts or review replies; zero patient/treatment confirmation on medical/chiro/dental replies."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Weeks 2, 3 & 4",
+            title: "2. Scheduled Portal Chat Check-Ins, Visible Progress & 90-Day Reviews",
+            items: [
+              {
+                id: "s4-a1",
+                head: "Post Regular Scheduled Progress Updates in Portal Chat (Never Go Silent!)",
+                body: "Check in proactively across Weeks 2, 3, and 4 sharing concrete wins: newly indexed Google/Bing pages, <code>7x7</code> local Google Maps pin movement, verified Cloud PDF buyer guides, and Rod's 4-layer directory citations rolling out toward <strong>30–50+ consistent AI profile stacks</strong>."
+              },
+              {
+                id: "s4-a2",
+                head: "Highlight New Google Reviews, <2.5x Drip Cap & Repeat-Customer 'Edit Review' Play",
+                body: "Celebrate every new Google review in Portal Chat and remind them to tap <strong>Request Review</strong> on happy customers (keep past-customer drips under <code>2.5x</code> normal monthly pace). For repeat-customer businesses whose loyal regulars already reviewed 1–2 years ago, coach them to ask regulars to <strong>click 'Edit' and update their existing review</strong>—refreshing its date right into <strong>Google's 90-day boost window</strong>!"
+              },
+              {
+                id: "s4-a3",
+                head: "Real Review Photos, Optional Counter QR Card & Free Rule-Breaking 1-Star Removal",
+                body: "Remind owners they can text a real shop photo to a happy customer to attach to their review (zero GPS settings fuss needed), suggest an optional <strong>front-desk QR review card</strong> for walk-in shops, and flag any policy-violating 1-star Google review (competitor, extortion, never serviced, prior-owner dispute) for our <strong>free ($0) removal perk</strong>."
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Retention Lock · Mandatory",
+            title: "3. Confirm Lead Acknowledgement, 80% Throttle Check & 2× 60s Video Chase",
+            items: [
+              {
+                id: "s4-b1",
+                head: "Flag Incoming Leads in Portal Chat & Get Explicit Client Acknowledgement",
+                body: "Check <code>Engine -> Client Dashboard -> Leads</code> weekly (tracked calls + form texts). Call out real incoming leads in Portal Chat and <strong>make sure the client actively replies/acknowledges that leads are coming in</strong>! If a busy shop starts booking out fast, remind them to flag us at <strong>80% capacity</strong> for <strong>Maintenance Mode</strong>.",
+                script: "Quick win update—you had [X] tracked calls and [Y] website leads come through this week (including [First Name / Service])! Drop a quick thumbs-up here when you see this so I know they're landing smoothly on your end."
+              },
+              {
+                id: "s4-b2",
+                head: "Keep Chasing the 2× 60-Second Phone Videos Through Day 30",
+                body: "Follow up weekly if their two 60s sideways phone clips aren't filmed yet (remind them <code>43%</code> of videos in Google's Page-1 Video strip get quoted directly in Google's AI answer, and reading the scrolling teleprompter takes 2 minutes!). Route filmed clips to Rod's team."
+              }
+            ]
+          },
+          {
+            kind: "signoff",
+            tag: "Exact Day 30 From Sales Handover",
+            title: "4. Day-30 Health Audit & Warm Handoff to Hailie's Support Team",
+            items: [
+              {
+                id: "s4-s1",
+                head: "Run 4-Point Day-30 Health Check (Zero Open Fires)",
+                body: "Calculate exact <strong>Day 30 from Sales Handover Date</strong> (Clock 1). Confirm: (1) Live site, SSL, domain &amp; office email 100% healthy; (2) 800/office call forwarding &amp; texting automations verified; (3) Client actively acknowledged leads/reviews in Portal Chat; (4) Zero unresolved complaints or billing/refund friction."
+              },
+              {
+                id: "s4-s2",
+                head: "Save [CB-SYNC] Handoff Summary & Post Warm Intro to Hailie's Support Team",
+                body: "Save crisp <code>[CB-SYNC]</code> handoff notes (top services/guarantees, Days 1–30 wins, video status, special preferences) so the client never repeats themselves, then post the warm Day-30 Support introduction in <strong>Client Portal Chat</strong>:",
+                script: "Hi [Name]! Now that your new site, lead automations, and local rankings are rolling strong at the 30-day mark, I'm excited to introduce Hailie and our long-term Customer Support team right here in your Portal Chat! They have all your notes on file and will look after your ongoing questions, monthly SEO buyer articles (ramping from 4 up to 12/month), and monthly ROI recaps from here!"
+              }
+            ]
+          }
+        ],
+        escalations: [
+          { cond: "Client silent for 7+ days post-launch (no Portal reply / lead acknowledgement)", act: "Send a warm personal check-in text/call nudging them into Portal Chat; flag Jimmy by Day 21 if still quiet." },
+          { cond: "Client expresses frustration or mentions 'refund' at ANY point", act: "Never argue or promise refunds yourself—escalate to Jimmy immediately the exact same day." },
+          { cond: "Call forwarding or SMS automation hiccup reported", act: "Verify Q4 forwarding numbers immediately and escalate to Fatih same day." }
+        ]
+      }
+    ];
+
+    const STORE_KEY = "cb_project6_sops_v1";
+    const DEFAULT_CLIENTS = [
+      { id: "sample-1", name: "Practice / Sample Client", ticks: {} }
+    ];
+
+    let state = loadState();
+    let activeSopIdx = 0;
+    let viewAll = false;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (raw && Array.isArray(raw.clients) && raw.clients.length > 0) return raw;
+      } catch (e) {}
+      return { activeClientId: DEFAULT_CLIENTS[0].id, clients: JSON.parse(JSON.stringify(DEFAULT_CLIENTS)) };
+    }
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getClient() {
+      return state.clients.find(c => c.id === state.activeClientId) || state.clients[0];
+    }
+
+    function switchClient(id) {
+      state.activeClientId = id;
+      persist();
+      render();
+    }
+
+    function addClient() {
+      const name = prompt("Enter client / business name for live SOP checklist tracking:");
+      if (!name || !name.trim()) return;
+      const id = "c-" + Date.now();
+      state.clients.unshift({ id, name: name.trim(), ticks: {} });
+      state.activeClientId = id;
+      persist();
+      render();
+    }
+
+    function resetCurrentSop() {
+      const c = getClient();
+      const targets = viewAll ? SOPS : [SOPS[activeSopIdx]];
+      targets.forEach(s => s.phases.forEach(p => p.items.forEach(it => { delete c.ticks[it.id]; })));
+      persist();
+      render();
+    }
+
+    function toggleViewAll() {
+      viewAll = !viewAll;
+      render();
+    }
+
+    function selectSop(idx) {
+      activeSopIdx = idx;
+      viewAll = false;
+      render();
+    }
+
+    function toggleTick(itemId) {
+      const c = getClient();
+      c.ticks[itemId] = !c.ticks[itemId];
+      persist();
+      render();
+    }
+
+    function copyRaw(txt, btn) {
+      navigator.clipboard.writeText(txt);
+      const old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }
+
+    function sopCounts(sop, client) {
+      let total = 0, done = 0;
+      sop.phases.forEach(p => p.items.forEach(it => {
+        total++;
+        if (client.ticks[it.id]) done++;
+      }));
+      return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function render() {
+      const client = getClient();
+      const q = (document.getElementById("sop-search").value || "").toLowerCase().trim();
+
+      document.getElementById("client-select").innerHTML = state.clients.map(c => {
+        const allDone = SOPS.reduce((acc, s) => acc + sopCounts(s, c).done, 0);
+        const allTot = SOPS.reduce((acc, s) => acc + sopCounts(s, c).total, 0);
+        return `<option value="${c.id}" ${c.id === client.id ? "selected" : ""}>${c.name} (${allDone}/${allTot} ✓)</option>`;
+      }).join("");
+
+      const viewBtn = document.getElementById("view-all-btn");
+      viewBtn.textContent = viewAll ? "Show Single SOP Tab" : "View All 4 SOPs Together";
+      viewBtn.className = viewAll ? "btn btn-primary" : "btn";
+
+      document.getElementById("sop-tabs").innerHTML = SOPS.map((s, idx) => {
+        const cnt = sopCounts(s, client);
+        const isAct = !viewAll && activeSopIdx === idx;
+        const isAllDone = cnt.done === cnt.total && cnt.total > 0;
+        return `
+          <button class="sop-tab-card ${isAct ? "active" : ""} ${isAllDone ? "done-all" : ""}" onclick="selectSop(${idx})">
+            <div>
+              <div class="stc-top">
+                <span class="stc-num">${s.num}</span>
+                <span class="stc-when">${s.when}</span>
+              </div>
+              <div class="stc-title" style="margin-top:6px;">${s.title}</div>
+            </div>
+            <div class="stc-prog-wrap">
+              <div class="stc-prog-bar"><div class="stc-prog-fill" style="width:${cnt.pct}%;"></div></div>
+              <div class="stc-prog-txt">
+                <span>${cnt.done} of ${cnt.total} ticked</span>
+                <span style="color:${isAllDone ? "#4ade80" : "#93c5fd"};">${cnt.pct}%</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const visibleSops = (viewAll || q) ? SOPS : [SOPS[activeSopIdx]];
+
+      const html = visibleSops.map(s => {
+        const cnt = sopCounts(s, client);
+        const phasesHtml = s.phases.map(p => {
+          const matchedItems = p.items.filter(it => {
+            if (!q) return true;
+            return (s.title + " " + p.title + " " + it.head + " " + it.body + " " + (it.script || "") + " " + (it.warn || "")).toLowerCase().includes(q);
+          });
+          if (matchedItems.length === 0) return "";
+          return `
+            <div class="phase-block ${p.kind}">
+              <div class="phase-head">
+                <h3 class="phase-title">${p.title}</h3>
+                <span class="phase-tag">${p.tag}</span>
+              </div>
+              ${matchedItems.map(it => {
+                const checked = !!client.ticks[it.id];
+                const safeScript = (it.script || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                return `
+                  <label class="check-item ${checked ? "done" : ""}">
+                    <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTick('${it.id}')" />
+                    <div class="ci-content">
+                      <div class="ci-head">${it.head}</div>
+                      <div class="ci-body">${it.body}</div>
+                      ${it.script ? `
+                        <div class="ci-script" onclick="event.preventDefault(); event.stopPropagation();">
+                          <div class="ci-script-top">
+                            <span class="ci-script-lbl">Exact Message / Script to Say or Send</span>
+                            <button type="button" class="copy-chip" style="padding:2px 8px;font-size:11px;" onclick="copyRaw('${safeScript}', this)">Copy Text</button>
+                          </div>
+                          <div>"${it.script}"</div>
+                        </div>
+                      ` : ""}
+                      ${it.warn ? `<div class="ci-warn"><strong>⚠ Red-Line Guardrail:</strong> ${it.warn}</div>` : ""}
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("");
+
+        const matchedEsc = s.escalations.filter(e => !q || (e.cond + " " + e.act).toLowerCase().includes(q));
+        if (!phasesHtml.trim() && matchedEsc.length === 0) return "";
+
+        const showDocBtn = s.docUrl && !s.docUrl.includes("PLACEHOLDER");
+
+        return `
+          <div class="sop-container">
+            <div class="sop-header">
+              <div>
+                <span class="pill-brand">${s.num} · ${s.when}</span>
+                <h2 class="sop-h2">${s.title}</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;font-weight:800;color:${cnt.done === cnt.total ? "#4ade80" : "#93c5fd"};">
+                  Progress: ${cnt.done}/${cnt.total} Boxes (${cnt.pct}%)
+                </span>
+                ${showDocBtn ? `<a class="nav-pill" href="${s.docUrl}" target="_blank">↗ Open Google Doc</a>` : ""}
+              </div>
+            </div>
+
+            <div class="sop-goal"><strong>Goal ("Done Right"):</strong> ${s.goal}</div>
+
+            ${phasesHtml}
+
+            ${matchedEsc.length > 0 ? `
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#fca5a5;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.03em;">Escalation Rules (If Blocked)</div>
+                <div class="esc-grid">
+                  ${matchedEsc.map(e => `
+                    <div class="esc-card">
+                      <div class="esc-if">If: ${e.cond}</div>
+                      <div><strong>Action:</strong> ${e.act}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("sop-body").innerHTML = html || `
+        <div class="sop-container" style="color:var(--muted);">No matching SOP checklist step found for "${q}".</div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
