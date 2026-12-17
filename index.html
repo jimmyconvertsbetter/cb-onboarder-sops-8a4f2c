@@ -203,9 +203,10 @@
           <p class="hero-sub" style="margin-top:4px;">Tick every box live in order for each client from Pre-Call #1 through Day-30 Support Handoff. Never skip a gate or hang up with an unticked mandatory box.</p>
         </div>
         <div class="nav-pills">
-          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=13" target="_blank">↗ Knowledge Base</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=14" target="_blank">↗ Knowledge Base</a>
+          <a class="nav-pill" href="https://onboarding.convertsbetterhq.com/sop" target="_blank">↗ Call #1 Visual Guide (Screenshots)</a>
           <a class="nav-pill" href="https://onboarding.179.197.93.17.sslip.io/" target="_blank">↗ Cockpit</a>
-          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=20" target="_blank">↗ Academy</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=21" target="_blank">↗ Academy</a>
           <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=9" target="_blank">↗ Scripts (30)</a>
           <a class="nav-pill" href="https://onboarding.convertsbetterhq.com/tracker" target="_blank">↗ Pipeline</a>
           <a class="nav-pill" href="https://showcase.convertsbetterhq.com/" target="_blank">↗ Showcase</a>
@@ -224,7 +225,7 @@
         </div>
       </div>
 
-      <input id="sop-search" class="search-input" type="text" placeholder="Search any step, intake question (Q1–Q15), rescue trick, or rule across all 4 SOPs (e.g. 800, HostGator, Mindbody, Mac, firewall, edit review, HIPAA, Day 30)..." oninput="render()" />
+      <input id="sop-search" class="search-input" type="text" placeholder="Search any step, intake question (Q1–Q15), 1-Click GBP, Email Form Link, Move Meet, or rule across all 4 SOPs (e.g. 800, HostGator, Mindbody, firewall, edit review, HIPAA, Day 30)..." oninput="render()" />
     </div>
 
     <!-- 1-Click Live Call Copy Bar -->
@@ -248,10 +249,11 @@
       {
         id: "sop1",
         num: "SOP 1",
-        when: "Before & During Call #1",
+        when: "Before & During Call #1 (20–30m)",
         title: "Pre-Call Check & Running Call #1",
         docUrl: "https://docs.google.com/document/d/1jsLS2dOj_dnvt3PGkLFB5tmscq91AuHnaQ4tLjolYQ4/edit",
-        goal: "Give the new client a calm, confident kickoff while locking down accurate Q1–Q15 business facts in Cockpit, a photo/PDF of their official IRS EIN Tax Letter, welcome@convertsbetter.com access on EVERY Google Business location (with old agencies removed), who holds their domain login, and Call #2 booked before hanging up.",
+        visualUrl: "https://onboarding.convertsbetterhq.com/sop",
+        goal: "5 Goals in 20–30 Mins: (1) Open from onboarding.convertsbetterhq.com ('Upcoming' tab), Join Meet & hit Record immediately; (2) Confirm main Q1–Q15 basics together on Screen-Share & click 'Email Form Link to Client'; (3) Switch to Manager off-screen & click 'Send 1-Click Google Business Request' (client taps Approve in Gmail); (4) Book Call #2 ('Client Time' -> 'Move Meet -> 2. Website Presentation'); (5) 60s tour of clients.convertsbetter.com + click 'Upload Call' post-call.",
         phases: [
           {
             kind: "gate",
@@ -260,182 +262,135 @@
             items: [
               {
                 id: "s1-g1",
-                head: "Hands-Off Day-Before Rule & Diamond Reminder Check",
-                body: "Never message a client the day before their booked Call #1. Check <code>diamond.convertsbetterhq.com</code> to confirm their automated call reminder sent cleanly."
+                head: "Hands-Off Day-Before Rule & Open Upcoming Tab",
+                body: "Never message a client the day before their booked Call #1. Open <code>https://onboarding.convertsbetterhq.com</code> (<strong>Upcoming</strong> tab) and check their automated call reminder sent cleanly."
               },
               {
                 id: "s1-g2",
-                head: "Read All 4 Pre-Call Status Tiles in Cockpit (Manager View First)",
-                body: "Open Onboarding Cockpit in <strong>Manager View</strong> first and read all 4 top tiles: <strong>Agreement</strong>, <strong>Payment</strong>, <strong>A2P</strong> <em>(locked before Call #1 on purpose so clients cannot trigger surprise early auto-charges)</em>, and <strong>Questionnaire</strong>."
+                head: "Read All 4 Pre-Call Status Pills (Agreement, Payment, A2P, Questionnaire)",
+                body: "Check the top status pills in <strong>Manager View</strong> first (note: <strong>A2P</strong> is locked before Call #1 on purpose so clients cannot trigger early auto-charges)."
               },
               {
                 id: "s1-g3",
-                head: "Hard Contract & Saved Card Gate (Check Engine)",
-                body: "Never run Call #1 without a signed agreement + card on file. If unsigned contract numbers don't match what Sales promised on the call recording, tell the client <strong>NOT to sign</strong> the wrong contract and flag Jimmy right after the call. If a card charge stalled because their card uses a <strong>home billing address vs. shop street address</strong>, pass the billing address note to our <strong>Billing Team</strong> to run from our end (never take full card numbers in chat!)."
+                head: "Contract & Card Check (Red 'Contract Unsigned' Pill / Billing Address Mismatch)",
+                body: "If <strong>Contract Unsigned</strong> is red, have them sign inside <code>https://clients.convertsbetter.com</code> at the start of the call (if contract numbers mismatch what Sales agreed on the recording, tell them <strong>NOT to sign</strong> and flag Jimmy post-call). If a saved card stalled due to a <strong>home billing address vs. shop street address</strong>, pass the billing address note to our <strong>Billing Team</strong> to run from our end (never take full card numbers in chat!)."
               },
               {
                 id: "s1-g4",
-                head: "Sanity-Check 9-Zone Growth Plan City & Count All Locations",
-                body: "Confirm the Growth Plan scanned the <strong>exact right city &amp; state</strong> (watch out for copycat business names in another state!), and count every physical office + any separate Doctor/Practitioner Google Business Profiles (<code>Count Locations = Count GBP Invites</code>)."
+                head: "Sanity-Check 9-Zone Growth Plan City & Target GBP Match",
+                body: "Confirm the Growth Plan scanned the <strong>exact right city &amp; state</strong> (watch out for copycat business names in another state!), verify the pre-matched <strong>Target Google Business Profile</strong> in Manager View, and count all physical offices + separate Doctor/Practitioner GBPs."
               },
               {
                 id: "s1-g5",
                 head: "Switch to Screen-Share View & Single-Tab Privacy Red-Line",
-                body: "Toggle Cockpit to <strong>Screen-Share View</strong>. Share <strong>ONLY this single Cockpit browser tab</strong> on Google Meet—NEVER share your full desktop, NEVER open another client's live GBP/account on screen, and keep all call small talk 100% business-professional (zero profanity; zero racial, nationality, or political remarks)."
+                body: "Toggle Cockpit to <strong>Screen-Share</strong>. Share <strong>ONLY this single Cockpit browser tab</strong> on Google Meet—NEVER share your full desktop, NEVER open another client's live GBP/account on screen, and keep all talk 100% business-professional (zero profanity; zero racial, nationality, or political remarks)."
               }
             ]
           },
           {
             kind: "exec",
-            tag: "First 5–10 Mins",
-            title: "2. Phase A — Warm Intro, 20-Minute Q&A Clock & Growth Plan",
+            tag: "Step 1 · First 3–5 Mins",
+            title: "2. Phase A — Join Meet, Turn On Recording Immediately & Warm Open",
             items: [
               {
                 id: "s1-a1",
-                head: "Start Your 20-Minute Upfront Q&A Clock",
-                body: "Welcome the client warmly. If upfront strategy Q&amp;A hits <strong>20 minutes</strong>, politely pivot so you never run out of time before locking down GBP access + their IRS tax letter.",
-                script: "Let's lock down your Google Business access and IRS tax letter first so we don't run short on time, and then I'll stay on to answer every extra question!"
+                head: "Click 'Join Meet' & Start Google Meet Recording / Transcription Right Away",
+                body: "Click the client's row on the <strong>Upcoming</strong> tab -> click <strong>Join Meet</strong> -> <strong>turn on Google Meet recording + transcription immediately</strong>. Welcome them warmly for 2 minutes (if <strong>Contract Unsigned</strong> is red, remind them to sign in <code>clients.convertsbetter.com</code>) and keep your 20–30 minute call pace!"
               },
               {
                 id: "s1-a2",
-                head: "Click 'Present Full-Screen Growth Plan'",
-                body: "Walk briefly through their 9-pin local Google Maps snapshot, monthly buyer searches on Google &amp; ChatGPT, and competitor blind spots."
-              },
-              {
-                id: "s1-a3",
-                head: "Proactive Temporary Draft Page Warning & Two-Clock Briefing",
-                body: "Warn them <strong>before they stumble onto it</strong> to ignore the plain temporary carrier-compliance page put up strictly for US phone networks to inspect. Quote <strong>5–14 days</strong> for carrier texting approval (averages 2–3 days internally) and reassure them <strong>monthly billing stays at $0/mo until Go-Live</strong>."
+                head: "Walk Briefly Through Growth Plan & Proactive Temporary Draft Warning",
+                body: "Show their 9-pin local Google Maps snapshot &amp; buyer searches if helpful, and warn them <strong>proactively</strong> to ignore the plain temporary carrier-compliance draft page (quote <strong>5–14 days</strong> for carrier texting approval while <strong>monthly billing stays at $0/mo until Go-Live</strong>)."
               }
             ]
           },
           {
             kind: "exec",
-            tag: "Intake Section 1 · Q1–Q7",
-            title: "3. Phase B — Business, Address, Domains, Phones, Hours & Cities",
+            tag: "Step 2 · Screen-Share Mode (Q1–Q15)",
+            title: "3. Phase B — Confirm Main Basics Together & Click 'Email Form Link to Client'",
             items: [
               {
                 id: "s1-b1",
-                head: "Q1: Public Business Name",
-                body: "Confirm exact public name shown on Google Maps &amp; their website (does not need to match their IRS legal LLC/Inc. entity name)."
+                head: "Scroll Through the 15 Questions & Confirm Main Basics Together (Green Checkmarks)",
+                body: "Stay on <strong>Screen-Share</strong> mode so they see how simple the 15-question form is. Fill/confirm the main basics together (<code>Q1</code> Public Business Name, <code>Q2</code> Address, <code>Q4</code> Forwarding Phone, <code>Q7</code> Top Cities, <code>Q8</code> Top Services) and tick the <strong>green checkmarks</strong> on the left—reassuring them they do <strong>NOT</strong> have to finish every box live on the call!"
               },
               {
                 id: "s1-b2",
-                head: "Q2: Show vs. Hide Street Address (NEVER Hide a Staffed Shop/Clinic!)",
-                body: "Only true home-based/mobile businesses hide street addresses. <strong>NEVER select 'No - hide our street address' on a real staffed shop, clinic, or office</strong> (crashes Maps rankings overnight!), and never mix a home card-billing address into their public shop address.",
+                head: "Q2 & Q6 Guardrails: NEVER Hide a Staffed Shop Address + Set Hours for ALL Offices",
+                body: "Only true home-based/mobile businesses hide street addresses—<strong>NEVER select 'No - hide our street address' on a real staffed shop or clinic</strong> (crashes Maps rankings overnight!), never mix a home card-billing address into their public address, and confirm <code>Q6</code> weekly hours for <strong>every</strong> office (blank 2nd-office hours hurts Google's Openness score!).",
                 warn: "Critical Trap: Hiding the address of a real staffed clinic or shop drops Google Maps rankings from Top 3 to #20+ overnight."
               },
               {
                 id: "s1-b3",
-                head: "Q3: Current Website, Old Indexed Domains & Shopify Boundary",
-                body: "Capture current website + <strong>every old .com domain</strong> still showing on Google (for <code>301</code> forwarding), check GBP doesn't use an <code>http://</code> or redirecting URL, and note any online product store to keep separate. Make clear <strong>we do NOT set up or manage Shopify or external online stores</strong> (we simply link out)."
+                head: "Q3 & Q4: Old Domains, Shopify Boundary, 800 Forwarding & AI Bot Check",
+                body: "• <code>Q3</code>: Capture every old <code>.com</code> still on Google (for <code>301</code> forwarding), check GBP doesn't use <code>http://</code>/redirects, and make clear <strong>we do NOT set up or manage Shopify/online stores</strong> (kept separate; we link out).<br/>• <code>Q4</code>: Enter Call &amp; SMS forwarding numbers (calls forward straight to their <strong>800 toll-free</strong> or office number!). Check for any GoHighLevel ads bot (give third-party AI disclaimer) or separate cheap AI phone lines."
               },
               {
                 id: "s1-b4",
-                head: "Q4: Call & SMS Forwarding Numbers (800 Lines & Third-Party AI Bots)",
-                body: "Enter exact numbers for <strong>Forward Incoming Calls To</strong> and <strong>Forward Incoming SMS To</strong>. If they have an <strong>800 / toll-free number</strong>, explain the website displays our carrier-approved local automation number (required for missed-call text-backs &amp; 45s texts) and <strong>forwards every call straight to their 800 number</strong>! Check if they run a GoHighLevel ads bot (give third-party AI conversion disclaimer if trial-forwarding) or separate cheap AI phone lines."
+                head: "Q5, Q8–Q11: GBP Photos First, Public Prices, Bold Guarantees & Clean Booking Links Out",
+                body: "• <code>Q5</code>: Owner's cell for monthly 3-photo SMS (check GBP photos first—system auto-pulls real GBP photos; ONLY request upfront build photos if BOTH old site &amp; GBP lack real photos).<br/>• <code>Q8–Q10</code>: Rank services, toggle <strong>Existing Clients Only</strong>, enter public prices/ranges for Google &amp; ChatGPT's eyes (keep <code>20% off</code> ad coupons off-site!), upgrade weak 15-min consults to <strong>'Free 60-min consultation ($X value)'</strong>, and spotlight <strong>bold outcome guarantees &amp; peak-season offers</strong> front-and-center.<br/>• <code>Q11</code>: Paste public <code>Acuity</code> / <code>Mindbody</code> booking &amp; VIP membership links (zero passwords)—explain <strong>our buttons link out cleanly</strong> (and calculators/widgets use clean text links out) rather than loading heavy third-party scripts on pages!"
               },
               {
                 id: "s1-b5",
-                head: "Q5: Personal Cell Phone & Check GBP Photos First",
-                body: "Confirm owner's cell for backup contact + monthly SMS prompt for 3 real shop photos (real photos build buyer trust—zero phone GPS settings fuss needed). <strong>Check their Google Business Profile photos first:</strong> our system auto-pulls existing real GBP photos, so ONLY ask for upfront Drive/Portal build photos if BOTH their old site used stock/blank images AND their GBP lacks real photos."
-              },
-              {
-                id: "s1-b6",
-                head: "Q6 & Q7: Weekly Hours (ALL Locations!) + Main City & Target Suburbs",
-                body: "Confirm exact + seasonal hours for <strong>every</strong> office (never leave a 2nd office with blank hours—hurts Google's Openness score!). Lock #1 main city + up to 8 target suburbs across their 50-mile radius (prune unwanted neighborhoods), then click <strong>Confirm Section</strong>."
+                head: "Q12–Q15: 4-Digit Year Opened, 'Your Money or Your Life' Credentials & Email Form Link!",
+                body: "• <code>Q12</code>: Exact 4-digit Year Business/LLC Opened (separate from owner's years of experience!).<br/>• <code>Q13</code>: Explain Google's stricter <strong>'Your Money or Your Life'</strong> bar to medical/dental/chiro/med spa/legal/CPA clients; capture state licenses, NPI/BBB/Chamber IDs (no volatile headcounts), staff <strong>legal first names</strong> + LinkedIn links, company socials (<code>30–50</code> AI stacks), language/owner badges &amp; cross-trade partner links.<br/>• <strong>Click 'Email Form Link to Client' at Bottom:</strong> Point out the <code>Q14</code> microphone button &amp; <code>Q15</code> IRS EIN upload!",
+                script: "I just emailed you this exact form. Anything we typed is already saved. You can finish the rest after our call (and tap the microphone button on Question 14), and you don't need a password."
               }
             ]
           },
           {
             kind: "exec",
-            tag: "Intake Section 2 · Q8–Q11",
-            title: "4. Phase C — Services, Safe Public Prices, Guarantees & Clean Booking Links",
-            items: [
-              {
-                id: "s1-c1",
-                head: "Q8: Ranked Services, 'Existing Clients Only' Toggles & Public Prices",
-                body: "Order services #1 most important down, toggle <strong>Existing Clients Only</strong> on services not marketed to new leads, and enter prices / ranges / minimum job fees (placed for <strong>Google &amp; ChatGPT's trust eyes</strong>). Keep big private <code>20% off</code> ad coupons and phone-close discounts OFF the public site."
-              },
-              {
-                id: "s1-c2",
-                head: "Q9 & Q10: Evergreen First-Time Offer, 60-Min Consult Upgrade, Bold Guarantees & Exclusions",
-                body: "Log any small permanent first-time offer ($20 off) and strict <code>Q10</code> no-go services. For high-ticket clinics/CPAs/law firms, coach weak 'Free 15-min consults' up to <strong>'Free 60-minute initial consultation ($X value)'</strong>. Ask for <strong>bold outcome guarantees, warranties &amp; upcoming peak-season angles</strong> (e.g. January tax season or 3-year warranty) to feature <strong>front and center</strong>!"
-              },
-              {
-                id: "s1-c3",
-                head: "Q11: Online Booking, VIP Memberships & Calculator/Widget Rule (Clean Links Out!)",
-                body: "Paste public booking/membership URLs + software name (<code>Acuity</code>, <code>Mindbody</code>, <code>JaneApp</code>, <code>Vagaro</code>, <code>ServiceTitan</code> — zero passwords!). Set exact expectation: <strong>our buttons link out cleanly to their booking &amp; checkout flows</strong> (and we use clean text links out for any external calculators/widgets) rather than putting heavy third-party scripts on pages so the site stays ultra-fast for Google. Click <strong>Confirm Section</strong>."
-              }
-            ]
-          },
-          {
-            kind: "exec",
-            tag: "Intake Section 3 · Q12–Q15",
-            title: "5. Phase D — Year Opened, Credentials, Socials, Voice Brain Dump & IRS Letter",
-            items: [
-              {
-                id: "s1-d1",
-                head: "Q12: Exact 4-Digit Year Business/LLC Opened (Separate From Experience!)",
-                body: "Enter exact 4-digit year this business/LLC opened—always separate from owner's career experience (e.g. <em>'Founded in 2023 · Owners bring 15+ years of experience'</em>, never <em>'15+ years in business'</em> if state records say 2023)."
-              },
-              {
-                id: "s1-d2",
-                head: "Q13: Licenses, Staff Legal Names, Social/LinkedIn URLs, Badges & Partner Links",
-                body: "For medical, dental, chiro, med spa, legal &amp; tax/CPA clients, explain Google's stricter <strong>'Your Money or Your Life'</strong> trust bar (and check for duplicate suite GBPs or federal <code>NPI</code> typos). Collect: (1) 1-link-deep company IDs (state license, NPI/Bar/CPA #, BBB, Chamber, awards, course certs—remove volatile headcounts like '4 Master Techs'); (2) Active staff <strong>legal first names</strong> + roles + hire dates/certs + <strong>staff LinkedIn/directory verification links</strong>; (3) Existing company social URLs (<code>Facebook</code>, <code>LinkedIn</code>, <code>Instagram</code>, <code>YouTube</code> — public links only, powering <strong>30–50 consistent AI profile stacks</strong>); (4) Languages spoken &amp; owner badges (<code>Spanish-speaking</code>, <code>Veteran/Women/Latino-owned</code> for ChatGPT memory); (5) Local link wins (youth sponsorships, brand/supplier dealer pages, press &amp; <strong>friendly cross-trade referral partners</strong> like personal injury lawyer -> chiropractor)."
-              },
-              {
-                id: "s1-d3",
-                head: "Q14: Owner Brain Dump (🎙 Voice Mic) & Past Customer CSV Ask",
-                body: "Use the live voice mic or notes for 2–3 customer wins, equipment/methods, local quirks &amp; <strong>80% Capacity Maintenance Mode</strong> threshold. Ask if they have a <strong>Past Customer CSV (Name, Phone, Email)</strong> to upload in Client Portal for the safe <code>&lt;2.5x</code> review drip."
-              },
-              {
-                id: "s1-d4",
-                head: "Q15: Upload Official IRS EIN Tax Letter Photo or PDF (CP 575 / 147C)",
-                body: "Upload photo/screenshot/PDF right now—<strong>never accept verbal or typed 9 digits alone!</strong> <em>Office Spam-Firewall Fallback:</em> If a CPA/medical firewall blocks <code>clients.convertsbetter.com</code> emails, have them email/text the IRS photo/PDF straight to <code>welcome@convertsbetter.com</code> on the call AND grab a backup <code>@gmail.com</code> for <strong>Fatih</strong> to swap their Engine login. Click <strong>Confirm Section</strong>."
-              }
-            ]
-          },
-          {
-            kind: "exec",
-            tag: "Access & Wrap-Up",
-            title: "6. Phase E — Google Business Access, Domain/Email Check & Call #2 Booking",
+            tag: "Step 3 · Off Screen-Share (20 Seconds)",
+            title: "4. Phase C — Send the 1-Click Google Business Request (Primary Method!)",
             items: [
               {
                 id: "s1-e1",
-                head: "Invite welcome@convertsbetter.com as Owner First on ALL GBPs & Kick Old Agencies",
-                body: "Ask for <strong>Owner</strong> first on every location (accept <strong>Manager</strong> fallback ONLY if they strongly push back on security so the call never stalls), remove old SEO agencies, and click <strong>Auto-Accept</strong> in Cockpit.<br/>• <strong>Mac Single-Tab Rescue:</strong> Have Mac single-tab users type <code>google.com</code> directly in that <em>same shared tab's address bar</em> (not 9-dots or Meet tab!).<br/>• <strong>4-Min Voice-Only Rescue:</strong> <em>New tab -> google.com -> search business name -> 3 dots -> Business Profile settings -> People and access -> remove old agency -> Add -> welcome@convertsbetter.com -> Invite</em>."
+                head: "Switch to 'Manager' (Off Screen-Share) & Click 'Send 1-Click Google Business Request'",
+                body: "1. Pause screen-share (or switch off-screen) and toggle Cockpit top bar from <code>Screen-Share</code> to <strong>Manager</strong>.<br/>2. Verify <strong>Target Google Business Profile</strong> matches Business Name + Street Address (wrong match or 2nd/3rd office? Click <strong>Change Profile</strong>, search <code>Business Name, City ST</code>, and repeat for every location!).<br/>3. Click the big blue <strong>Send 1-Click Google Business Request</strong> button.<br/>4. Read the blue <strong>Say to client</strong> box out loud (shows exact Business Name, Street Address &amp; <strong>Gmail hint</strong> like <code>bo...@gmail.com</code>).<br/>5. Client opens Gmail on phone/computer and taps <strong>Approve</strong>—card checks every 5 seconds and turns green (<strong>GBP Connected</strong>)!"
               },
               {
                 id: "s1-e2",
-                head: "Google Search Console (Existing Only — Skip Creating New on Call #1)",
-                body: "If they already have GSC, share with <code>welcome@convertsbetter.com</code>. If they don't have GSC set up yet, skip it—our tech team sets it up automatically at launch."
+                head: "Manual Invite Backup (ONLY If Old Agency Owns Gmail) & Old Agency Removal",
+                body: "<em>Only if an old agency owns that Gmail or client can't access it:</em> open <strong>Manual invite backup</strong> at bottom of the card and have them invite <code>welcome@convertsbetter.com</code> (use Mac single-tab URL bar or 4-min voice rescue if needed). Remind clients with an old SEO agency to <strong>remove that old agency from GBP and stop any backlink blasts</strong>."
               },
               {
                 id: "s1-e3",
-                head: "Who Holds GoDaddy/Domain Login + HostGator cPanel Email Check",
-                body: "Ask who holds their domain registrar login so they grab it this week before Call #2. Check Cockpit's DNS/Email banner: Google Workspace &amp; Microsoft 365 stay untouched, <strong>but if custom third-party hosting email (like HostGator cPanel) is flagged, tell them NOT to cancel old hosting yet and escalate to Fatih before Go-Live!</strong>"
-              },
+                head: "Check Who Holds GoDaddy/Domain Login + HostGator cPanel Email Flag",
+                body: "Ask who holds their domain registrar login so it's ready before Call #2 (if they already have Google Search Console, share with <code>welcome@convertsbetter.com</code>; skip if none). <strong>CRITICAL EMAIL CHECK:</strong> If Cockpit flags custom third-party hosting email (like <strong>HostGator cPanel</strong>), tell them <strong>NOT to cancel old hosting yet</strong> and <strong>escalate to Fatih before Go-Live!</strong>"
+              }
+            ]
+          },
+          {
+            kind: "exec",
+            tag: "Steps 4 & 5 · Book Call #2 & Portal Tour",
+            title: "5. Phase D — Book Call #2 (Same Meet Room) & 60-Second Client Portal Tour",
+            items: [
               {
                 id: "s1-e4",
-                head: "Scripts-First Video Rule, Portal Chat Priority & Book Call #2 (~7 Days Out)",
-                body: "Tell them NOT to film unscripted videos (we send two word-for-word 60s teleprompter scripts during build). Paste full clickable <code>https://clients.convertsbetter.com</code> &amp; <code>welcome@convertsbetter.com</code> in Meet chat (Portal Chat gets #1 team priority!). Book Call #2 via Cockpit <strong>Schedule Next Call (Same Google Meet Room)</strong> or Diamond <em>(fallback: Google Calendar or <code>https://convertsbettermeet.com/2</code>)</em>."
+                head: "Book Call #2: Click 'Client Time' -> 'Move Meet -> 2. Website Presentation (45 min)'",
+                body: "Switch back to <strong>Screen-Share</strong> -> scroll to <strong>Schedule Next Call (Same Google Meet Room)</strong> -> click <strong>Client Time</strong> -> pick any <strong>white open slot</strong> -> click green <strong>Move Meet -> 2. Website Presentation (45 min)</strong> (updates calendar invite &amp; keeps the same Google Meet link! Backup link if checking schedule later: <code>https://convertsbettermeet.com/2</code>)."
+              },
+              {
+                id: "s1-e5",
+                head: "60-Second Tour of clients.convertsbetter.com (4 Quick Points)",
+                body: "Paste full clickable <code>https://clients.convertsbetter.com</code> (or <code>convertsbettercalls.com</code>) in Meet chat and cover:<br/>1. <strong>All chat happens here</strong> (whole team sees dashboard chat first—don't reply to separate email threads).<br/>2. <strong>IRS EIN (CP-575 / 147C) &amp; A2P upload</strong> (here or <code>Q15</code>—or email <code>welcome@convertsbetter.com</code> + give backup <code>@gmail.com</code> for Fatih if office firewall blocks magic links).<br/>3. <strong>Phone expectation:</strong> Site displays our carrier-approved local number for missed-call text-backs and forwards every call instantly to <code>Q4</code>.<br/>4. <strong>Wait for our 2× 60s video scripts:</strong> Do NOT film anything unscripted yet—we drop two word-for-word scripts in dashboard chat after keyword research."
               }
             ]
           },
           {
             kind: "signoff",
-            tag: "Mandatory Before Hangup",
-            title: "7. Mandatory Sign-Off & Clean Call Exit",
+            tag: "Step 6 · Post-Call Wrap-Up",
+            title: "6. Mandatory Post-Call Wrap-Up & Upload Call to ONYX",
             items: [
               {
                 id: "s1-s1",
-                head: "60-Second Read-Back Completed",
-                body: "Read back exact public business name, street address(es) &amp; ZIPs, 800/office call-forwarding number, 4-digit Year Opened, safe public prices, and target city spellings."
+                head: "60-Second Read-Back & Click 'End Meeting for All'",
+                body: "Read back exact public business name, street address(es) &amp; ZIPs, Q4 call-forwarding number, 4-digit Year Opened &amp; top cities, then ALWAYS click <strong>'End meeting for all'</strong> on Google Meet."
               },
               {
                 id: "s1-s2",
-                head: "Save Form, Send Any Unfinished Homework & Click 'End Meeting for All'",
-                body: "Click <strong>✓ Confirm &amp; Save</strong> (and <strong>Send Unfinished Form to Client</strong> if homework remains), click <strong>'End meeting for all'</strong> on Google Meet, upload Call #1 recording/Fathom link in Cockpit, save <code>[CB-SYNC]</code> notes, and notify manager for <strong>✓ Confirm &amp; Submit to CTO Inbox + R&amp;D Onyx</strong>."
+                head: "Click 'Mark Onboarding Complete' (If All 15 Done) & 'Upload Call' for ONYX",
+                body: "If all 15 questions were finished on the call, click <strong>Mark Onboarding Complete</strong> at bottom right (otherwise leave open until they submit their emailed form link!). Then click <strong>Upload Call</strong> on the main <code>https://onboarding.convertsbetterhq.com</code> page so their answers flow straight into ONYX, and save <code>[CB-SYNC]</code> notes."
               }
             ]
           }
@@ -458,17 +413,17 @@
           {
             kind: "gate",
             tag: "Same Day After Call #1",
-            title: "1. Post-Call Hygiene, ONYX Trigger & Same-Day Escalations",
+            title: "1. Post-Call Hygiene, 'Upload Call' to ONYX & Same-Day Escalations",
             items: [
               {
                 id: "s2-g1",
-                head: "Call #1 Recording Uploaded & [CB-SYNC] Notes Saved",
-                body: "Confirm Call #1 recording or Fathom link is uploaded in Cockpit (<code>2. Call Recording / Transcript Uploaded</code>) and structured <code>[CB-SYNC]</code> notes are saved in Engine."
+                head: "Confirm 'Upload Call' Ran on onboarding.convertsbetterhq.com & [CB-SYNC] Saved",
+                body: "Confirm Call #1 recording was uploaded via <strong>Upload Call</strong> on the main <code>https://onboarding.convertsbetterhq.com</code> page (so spoken answers flow straight into ONYX) and <code>[CB-SYNC]</code> notes are saved."
               },
               {
                 id: "s2-g2",
-                head: "Confirm Manager Clicked 'Submit to CTO Inbox + R&D Onyx'",
-                body: "Verify an authorized Onboarding manager/leader triggered the ONYX build submission so website generation and Rod's GBP audit start Day 1."
+                head: "Track Emailed Form Submission -> 'Mark Onboarding Complete'",
+                body: "If the client is finishing their 15-question form via <strong>Email Form Link to Client</strong>, watch the <strong>Waiting on Client</strong> tab on <code>https://onboarding.convertsbetterhq.com</code> (or confirm <strong>Mark Onboarding Complete</strong> was clicked once all 15 questions are done)."
               },
               {
                 id: "s2-g3",
@@ -926,6 +881,7 @@
                 <span style="font-size:12.5px;font-weight:800;color:${cnt.done === cnt.total ? "#4ade80" : "#93c5fd"};">
                   Progress: ${cnt.done}/${cnt.total} Boxes (${cnt.pct}%)
                 </span>
+                ${s.visualUrl ? `<a class="nav-pill" style="border-color:rgba(34,197,94,0.5);color:#4ade80;background:var(--green-bg);" href="${s.visualUrl}" target="_blank">📸 Visual Call #1 Guide (Screenshots) ↗</a>` : ""}
                 ${showDocBtn ? `<a class="nav-pill" href="${s.docUrl}" target="_blank">↗ Open Google Doc</a>` : ""}
               </div>
             </div>
